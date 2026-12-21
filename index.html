@@ -7,6 +7,13 @@
 <meta name="description" content="Tear open a glittery photocard packet and pull out a random BTS meme. Fan-made, not affiliated with BTS or HYBE.">
 <meta property="og:title" content="Poka Pull">
 <meta property="og:description" content="Tear open a glittery photocard packet and pull out a random BTS meme.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drishtipeshwani.github.io/meme-box/">
+<meta property="og:image" content="https://drishtipeshwani.github.io/meme-box/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glittery lilac photocard packet called Poka Pull">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ece5f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +61,20 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 @keyframes gloss{to{transform:translateX(130%)}}
 .back{transform:rotateY(180deg);background:var(--mint) radial-gradient(#fff 1.4px,transparent 2px) 0 0/14px 14px}
 .back svg{position:absolute;inset:0;width:100%;height:100%}
-@media (prefers-reduced-motion:reduce){#card.rest,#flip.over{transition:none}#flip.over .gloss,.fade{animation:none}}
+#snd{position:absolute;right:2.5%;top:2%;width:46px;height:46px;border:0;background:none;color:var(--hint);padding:9px;cursor:pointer;border-radius:50%}
+#snd svg{display:block;width:100%;height:100%}
+#tilt{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+#card{touch-action:none}
+#card.tilting #tilt{transition:none}
+.holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .35s;background:radial-gradient(circle at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 38%),linear-gradient(115deg,transparent 20%,rgba(255,159,209,.55) 33%,rgba(255,230,128,.45) 41%,rgba(159,240,207,.55) 49%,rgba(159,196,255,.55) 57%,rgba(200,166,255,.55) 65%,transparent 78%) var(--hx,50%) var(--hy,50%)/220% 220%}
+#card.tilting .holo{opacity:.8}
+.rarebadge{position:absolute;top:3.5%;right:4%;z-index:2;transform:rotate(8deg);font:700 18px/1 Gaegu,cursive;font-size:4.9cqw;color:var(--ink);background:linear-gradient(120deg,#fff4c2,#ffd6ec,#d8c8f7,#c2e8f2);border:2px solid var(--ink);border-radius:999px;padding:.12em .6em .24em;box-shadow:0 2px 0 var(--ink)}
+#card.rare-gold .face{box-shadow:0 0 0 3px #e8c96a,0 16px 26px -14px rgba(59,42,99,.5)}
+#card.rare-purple .face{box-shadow:0 0 0 3px #7b4bd1,0 16px 26px -14px rgba(59,42,99,.5)}
+.stripuse{fill:#3b2a63}
+#pack.purple .ink,#pack.purple .stripuse{fill:#ffffff}
+#pack.purple .inkS{stroke:#ffffff}
+@media (prefers-reduced-motion:reduce){#card.rest,#flip.over,#tilt{transition:none}#flip.over .gloss,.fade{animation:none}}
 </style>
 </head>
 <body>
@@ -62,7 +82,7 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 <div id="scene">
 <svg id="box" viewBox="0 0 390 844" tabindex="0" role="img" aria-label="A glittery photocard packet">
 <defs>
-<linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="60" y1="190" x2="330" y2="640"><stop offset="0" stop-color="#ddd0f6"/><stop offset=".5" stop-color="#c9b6f2"/><stop offset="1" stop-color="#d8efe6"/></linearGradient>
+<linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="60" y1="190" x2="330" y2="640"><stop id="fs0" offset="0" stop-color="#ddd0f6"/><stop id="fs1" offset=".5" stop-color="#c9b6f2"/><stop id="fs2" offset="1" stop-color="#d8efe6"/></linearGradient>
 <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="bodyC"><rect x="60" y="224" width="270" height="416" rx="3"/></clipPath>
 <clipPath id="stripC"><rect x="60" y="190" width="270" height="34" rx="3"/></clipPath>
@@ -72,7 +92,7 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 <g id="stripArt">
 <g clip-path="url(#stripC)"><rect x="60" y="190" width="270" height="34" fill="url(#foil)"/><circle cx="228" cy="215" r="1.3" fill="#ffffff"><animate attributeName="opacity" values=".1;1;.1" dur="1.8s" begin="2.3s" repeatCount="indefinite"/></circle><circle cx="128" cy="193" r="1.6" fill="#ffffff"><animate attributeName="opacity" values=".1;1;.1" dur="1.8s" begin="1.1s" repeatCount="indefinite"/></circle><circle cx="294" cy="203" r="1.3" fill="#ffffff"><animate attributeName="opacity" values=".1;1;.1" dur="1.8s" begin="0.7s" repeatCount="indefinite"/></circle><circle cx="257" cy="204" r="1" fill="#ffd6ec" opacity="0.49"/><circle cx="275" cy="195" r="1.6" fill="#ffffff" opacity="0.47"/><circle cx="322" cy="191" r="1" fill="#ffffff" opacity="0.88"/><circle cx="139" cy="222" r="1" fill="#ffffff" opacity="0.92"/><circle cx="246" cy="222" r="1.6" fill="#bfe6d6" opacity="0.41"/><circle cx="172" cy="221" r="1.2" fill="#ffffff" opacity="0.58"/><circle cx="280" cy="210" r="1.2" fill="#ffffff" opacity="0.57"/><circle cx="280" cy="206" r="1.2" fill="#ffffff" opacity="0.66"/><circle cx="250" cy="193" r="0.8" fill="#bfe6d6" opacity="0.86"/><circle cx="66" cy="216" r="1.2" fill="#ffd6ec" opacity="0.72"/><circle cx="63" cy="192" r="1" fill="#fff4c2" opacity="0.93"/><circle cx="114" cy="215" r="1.6" fill="#bfe6d6" opacity="0.68"/><circle cx="300" cy="199" r="1.6" fill="#ffffff" opacity="0.72"/><circle cx="270" cy="203" r="1.2" fill="#ffffff" opacity="0.64"/><circle cx="323" cy="198" r="1.2" fill="#ffffff" opacity="0.59"/><circle cx="309" cy="208" r="1.2" fill="#bfe6d6" opacity="0.57"/><circle cx="275" cy="211" r="1.2" fill="#ffd6ec" opacity="0.49"/><circle cx="74" cy="223" r="1.6" fill="#ffffff" opacity="0.53"/><circle cx="220" cy="217" r="1.6" fill="#ffd6ec" opacity="0.48"/><line x1="60" y1="207" x2="330" y2="207" stroke="#3b2a63" stroke-width="16" stroke-dasharray="1.5 6" opacity=".14"/></g>
 <rect x="60" y="190" width="270" height="34" rx="3" fill="none" stroke="#3b2a63" stroke-width="1.4" opacity=".5"/>
-<text x="318" y="214" text-anchor="end" font-family="Gaegu, cursive" font-weight="700" font-size="12" letter-spacing="1" fill="#3b2a63" opacity=".55">tear here</text>
+<text x="318" y="214" text-anchor="end" font-family="Gaegu, cursive" font-weight="700" font-size="12" letter-spacing="1" opacity=".55">tear here</text>
 </g>
 </defs>
 <rect x="-1200" y="600" width="2790" height="400" fill="#fbf9ff"/>
@@ -91,15 +111,16 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 </g>
 <rect x="60" y="224" width="270" height="416" rx="3" fill="none" stroke="#3b2a63" stroke-width="1.4" opacity=".5"/>
 <line x1="60" y1="614" x2="330" y2="614" stroke="#3b2a63" stroke-width="1" opacity=".3"/>
-<g id="perf" fill="#3b2a63" opacity=".45"><circle cx="69" cy="224" r="1.5"/><circle cx="78" cy="224" r="1.5"/><circle cx="87" cy="224" r="1.5"/><circle cx="96" cy="224" r="1.5"/><circle cx="105" cy="224" r="1.5"/><circle cx="114" cy="224" r="1.5"/><circle cx="123" cy="224" r="1.5"/><circle cx="132" cy="224" r="1.5"/><circle cx="141" cy="224" r="1.5"/><circle cx="150" cy="224" r="1.5"/><circle cx="159" cy="224" r="1.5"/><circle cx="168" cy="224" r="1.5"/><circle cx="177" cy="224" r="1.5"/><circle cx="186" cy="224" r="1.5"/><circle cx="195" cy="224" r="1.5"/><circle cx="204" cy="224" r="1.5"/><circle cx="213" cy="224" r="1.5"/><circle cx="222" cy="224" r="1.5"/><circle cx="231" cy="224" r="1.5"/><circle cx="240" cy="224" r="1.5"/><circle cx="249" cy="224" r="1.5"/><circle cx="258" cy="224" r="1.5"/><circle cx="267" cy="224" r="1.5"/><circle cx="276" cy="224" r="1.5"/><circle cx="285" cy="224" r="1.5"/><circle cx="294" cy="224" r="1.5"/><circle cx="303" cy="224" r="1.5"/><circle cx="312" cy="224" r="1.5"/><circle cx="321" cy="224" r="1.5"/></g>
-<text id="pno" x="76" y="252" font-family="Gaegu, cursive" font-weight="700" font-size="14" fill="#3b2a63" opacity=".7">No. 07</text>
-<text id="pdate" x="314" y="252" text-anchor="end" font-family="Gaegu, cursive" font-size="14" fill="#3b2a63" opacity=".7">21 · 12 · 2026</text>
-<path transform="translate(195 345) scale(1.6)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="none" stroke="#3b2a63" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="195" y="421" text-anchor="middle" font-family="Gaegu, cursive" font-weight="700" font-size="54" fill="#3b2a63">Poka Pull</text>
-<text x="195" y="451" text-anchor="middle" font-family="Gaegu, cursive" font-size="22" fill="#3b2a63" opacity=".8">1 photocard inside</text>
+<g id="perf" class="ink" fill="#3b2a63" opacity=".45"><circle cx="69" cy="224" r="1.5"/><circle cx="78" cy="224" r="1.5"/><circle cx="87" cy="224" r="1.5"/><circle cx="96" cy="224" r="1.5"/><circle cx="105" cy="224" r="1.5"/><circle cx="114" cy="224" r="1.5"/><circle cx="123" cy="224" r="1.5"/><circle cx="132" cy="224" r="1.5"/><circle cx="141" cy="224" r="1.5"/><circle cx="150" cy="224" r="1.5"/><circle cx="159" cy="224" r="1.5"/><circle cx="168" cy="224" r="1.5"/><circle cx="177" cy="224" r="1.5"/><circle cx="186" cy="224" r="1.5"/><circle cx="195" cy="224" r="1.5"/><circle cx="204" cy="224" r="1.5"/><circle cx="213" cy="224" r="1.5"/><circle cx="222" cy="224" r="1.5"/><circle cx="231" cy="224" r="1.5"/><circle cx="240" cy="224" r="1.5"/><circle cx="249" cy="224" r="1.5"/><circle cx="258" cy="224" r="1.5"/><circle cx="267" cy="224" r="1.5"/><circle cx="276" cy="224" r="1.5"/><circle cx="285" cy="224" r="1.5"/><circle cx="294" cy="224" r="1.5"/><circle cx="303" cy="224" r="1.5"/><circle cx="312" cy="224" r="1.5"/><circle cx="321" cy="224" r="1.5"/></g>
+<text id="pno" class="ink" x="76" y="252" font-family="Gaegu, cursive" font-weight="700" font-size="14" fill="#3b2a63" opacity=".7">No. 07</text>
+<text id="pdate" class="ink" x="314" y="252" text-anchor="end" font-family="Gaegu, cursive" font-size="14" fill="#3b2a63" opacity=".7">21 · 12 · 2026</text>
+<path class="inkS" transform="translate(195 345) scale(1.6)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="none" stroke="#3b2a63" stroke-width="1.6" stroke-linejoin="round"/>
+<text class="ink" x="195" y="421" text-anchor="middle" font-family="Gaegu, cursive" font-weight="700" font-size="54" fill="#3b2a63">Poka Pull</text>
+<text class="ink" x="195" y="451" text-anchor="middle" font-family="Gaegu, cursive" font-size="22" fill="#3b2a63" opacity=".8">1 photocard inside</text>
+<g id="rareTag" display="none" transform="rotate(8 270 294)"><rect x="236" y="280" width="68" height="28" rx="14" fill="#fffdf8" stroke="#3b2a63" stroke-width="2"/><path d="M251 286 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7z" fill="#e8c96a" stroke="#3b2a63" stroke-width="1"/><text x="281" y="300" text-anchor="middle" font-family="Gaegu, cursive" font-weight="700" font-size="18" fill="#3b2a63">rare</text></g>
 </g>
-<g clip-path="url(#keepC)"><use href="#stripArt"/></g>
-<g id="torn"><g clip-path="url(#tornC)"><use href="#stripArt"/></g></g>
+<g clip-path="url(#keepC)"><use class="stripuse" href="#stripArt"/></g>
+<g id="torn"><g clip-path="url(#tornC)"><use class="stripuse" href="#stripArt"/></g></g>
 <polyline id="fiber" points="60,224" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
 <path id="notch" d="M59 216 L73 224 L59 232 Z" fill="#ece5f7" stroke="#3b2a63" stroke-width="1.6" stroke-linejoin="round"/>
 </g>
@@ -108,10 +129,13 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 </svg>
 <p id="hint" class="t" aria-live="polite">tear it open from the notch</p>
 <p id="pulled" class="t" hidden>you pulled…</p>
+<button type="button" id="snd" aria-pressed="false" aria-label="Sound is off"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><g id="sndOn" display="none"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g id="sndOff"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
 <div id="card" hidden>
+<div id="tilt">
 <div id="flip">
 <div id="front" class="face front"></div>
 <div class="face back" aria-hidden="true"><svg viewBox="0 0 246 382" preserveAspectRatio="none"><path transform="translate(48 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/><path transform="translate(73 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/><path transform="translate(98 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/><path transform="translate(123 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/><path transform="translate(148 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/><path transform="translate(173 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/><path transform="translate(198 196) scale(.75)" d="M0 8 C-14 -2 -12 -14 -5 -14 C-2 -14 0 -11 0 -9 C0 -11 2 -14 5 -14 C12 -14 14 -2 0 8 Z" fill="#ffffff"/></svg></div>
+</div>
 </div>
 </div>
 <div id="btns" class="t" hidden>
@@ -260,6 +284,54 @@ const svg = $('box');
 const still = () => reduce.matches ? svg.pauseAnimations && svg.pauseAnimations() : svg.unpauseAnimations && svg.unpauseAnimations();
 still();
 reduce.addEventListener && reduce.addEventListener('change', still);
+
+/* ---------- sound: off by default, made in the browser, no files ---------- */
+let soundOn = false, ac = null, noiseB = null;
+try { soundOn = localStorage.getItem('pokapull.sound') === '1'; } catch (_) {}
+function actx() {
+  if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function noise(dur, freq, q, gain, type = 'bandpass') {
+  if (!soundOn) return;
+  const a = actx(); if (!a) return;
+  if (!noiseB) { noiseB = a.createBuffer(1, a.sampleRate * .6, a.sampleRate); const d = noiseB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const src = a.createBufferSource(); src.buffer = noiseB;
+  const f = a.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+  const g = a.createGain(), t = a.currentTime;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  src.connect(f).connect(g).connect(a.destination);
+  src.start(t, Math.random() * .4); src.stop(t + dur + .03);
+}
+function tone(freq, dur, gain, type = 'sine', delay = 0) {
+  if (!soundOn) return;
+  const a = actx(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + delay;
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .03);
+}
+const sfx = {
+  crinkle() { noise(.05 + Math.random() * .06, 2600 + Math.random() * 3600, 1.1, .22); },
+  rip() { noise(.32, 1700, .7, .32, 'highpass'); },
+  pop() { tone(560, .12, .12, 'triangle'); },
+  snap() { noise(.045, 3200, .9, .45, 'highpass'); tone(190, .07, .16); },
+  chime() { [880, 1175, 1568, 2093].forEach((f, i) => tone(f, .4, .09, 'sine', i * .08)); }
+};
+function showSound() {
+  $('snd').setAttribute('aria-pressed', String(soundOn));
+  $('snd').setAttribute('aria-label', soundOn ? 'Sound is on' : 'Sound is off');
+  $('sndOn').setAttribute('display', soundOn ? 'inline' : 'none');
+  $('sndOff').setAttribute('display', soundOn ? 'none' : 'inline');
+}
+$('snd').addEventListener('click', () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem('pokapull.sound', soundOn ? '1' : '0'); } catch (_) {}
+  showSound();
+  if (soundOn) { actx(); sfx.pop(); }
+});
+showSound();
 try { localStorage.removeItem('memebox.v1'); } catch (_) {} // tidy away the old binder
 
 /* ---------- the memes ---------- */
@@ -292,9 +364,24 @@ function makeVideo(g) {
   v.src = media(g.id, 'giphy.mp4');
   return v;
 }
+/* a shuffled deck: every meme comes up once before any repeats, remembered between visits */
+const byId = new Map(pool.map(g => [g.id, g]));
+const BAG = 'pokapull.bag';
+function shuffled(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function deal() {
+  let bag = [];
+  try { bag = JSON.parse(localStorage.getItem(BAG)) || []; } catch (_) {}
+  bag = bag.filter(id => byId.has(id));
+  if (!bag.length) {
+    bag = shuffled(pool.map(g => g.id));
+    if (bag.length > 1 && bag[0] === lastId) bag.push(bag.shift());
+  }
+  const id = bag.shift();
+  try { localStorage.setItem(BAG, JSON.stringify(bag)); } catch (_) {}
+  return byId.get(id);
+}
 function choose() {
-  const list = pool.length > 1 ? pool.filter(g => g.id !== lastId) : pool;
-  cur = list[Math.random() * list.length | 0];
+  cur = deal();
   lastId = cur.id;
   new Image().src = media(cur.id, 'giphy_s.gif');
   cur.video = makeVideo(cur);
@@ -326,8 +413,16 @@ function stamp() {
   const d = new Date();
   $('pdate').textContent = `${d.getDate()} · ${d.getMonth() + 1} · ${d.getFullYear()}`;
 }
+const FOILS = { lilac: ['#ddd0f6', '#c9b6f2', '#d8efe6'], gold: ['#fbf0c8', '#e3c262', '#f7e6b0'], purple: ['#8d63e0', '#4a1f9e', '#7b4bd1'] };
+function paintFoil(kind) {
+  FOILS[kind].forEach((c, i) => $('fs' + i).setAttribute('stop-color', c));
+  $('pack').setAttribute('class', kind === 'lilac' ? '' : 'rare ' + kind);
+  $('rareTag').setAttribute('display', kind === 'lilac' ? 'none' : 'inline');
+}
 function setupPack() {
   P.done = false; P.step = 'tear';
+  P.rare = Math.random() < 1 / 15 ? (Math.random() < .5 ? 'gold' : 'purple') : '';
+  paintFoil(P.rare || 'lilac');
   tear(60);
   $('torn').removeAttribute('display'); $('torn').setAttribute('opacity', 1);
   $('mouth').setAttribute('display', 'none');
@@ -336,20 +431,21 @@ function setupPack() {
   const card = $('card'), flip = $('flip');
   const old = $('front').querySelector('video'); if (old) { old.pause(); old.removeAttribute('src'); old.load(); }
   $('front').textContent = '';
-  card.classList.remove('rest'); card.style.transform = ''; card.style.opacity = ''; card.hidden = true;
+  card.classList.remove('rest', 'tilting', 'rare-gold', 'rare-purple'); card.style.transform = ''; card.style.opacity = ''; card.hidden = true;
+  $('tilt').style.transform = '';
   flip.classList.remove('over');
   ['pulled', 'btns', 'via'].forEach(id => $(id).hidden = true);
   $('hint').hidden = false; $('hint').classList.remove('up');
   stamp(); choose();
-  say('tear it open from the notch');
+  say(P.rare ? 'ooh, a rare packet! tear from the notch' : 'tear it open from the notch');
 }
 function tearOff() {
-  P.done = true; tear(330);
+  P.done = true; tear(330); sfx.rip();
   $('keepR').setAttribute('width', 0);
   tween(600, t => { $('torn').setAttribute('transform', `translate(${(30 * t).toFixed(1)} ${(280 * t * t).toFixed(1)}) rotate(${(-24 - 50 * t).toFixed(1)} 330 224)`); $('torn').setAttribute('opacity', 1 - t * .9); }, () => $('torn').setAttribute('display', 'none'), t => t);
   $('mouth').setAttribute('display', 'inline');
   $('hint').classList.add('up');
-  tween(620, t => cardAt(lerp(HIDE, UP, t)), () => { P.step = 'card'; say('pull the photocard out'); }, back);
+  tween(620, t => cardAt(lerp(HIDE, UP, t)), () => { P.step = 'card'; say('pull the photocard out'); sfx.pop(); }, back);
 }
 async function pullOut(fromCy) {
   if (P.step !== 'card') return;
@@ -366,7 +462,13 @@ async function pullOut(fromCy) {
     v.replaceWith(im);
   }, { once: true });
   const gloss = document.createElement('div'); gloss.className = 'gloss';
-  front.append(bg, v, gloss);
+  const holo = document.createElement('div'); holo.className = 'holo';
+  front.append(bg, v, holo, gloss);
+  if (P.rare) {
+    const tag = document.createElement('span'); tag.className = 'rarebadge'; tag.textContent = 'rare';
+    front.append(tag);
+    $('card').classList.add('rare-' + P.rare);
+  }
   $('hint').hidden = true;
   $('inCard').setAttribute('display', 'none');
   const card = $('card');
@@ -379,15 +481,22 @@ async function pullOut(fromCy) {
   tween(650, t => packAt(t), null, outC);
   await wait(620);
   $('flip').classList.add('over');
+  setTimeout(() => sfx.snap(), reduce.matches ? 0 : 260);
   if (reduce.matches) v.controls = true; else v.play().catch(() => {});
   await wait(760);
-  $('pulled').textContent = 'you pulled…';
+  $('pulled').textContent = P.rare ? 'you pulled… a rare one!' : 'you pulled…';
+  if (P.rare) sfx.chime();
   ['pulled', 'btns', 'via'].forEach(id => { const e = $(id); e.hidden = false; e.classList.remove('fade'); void e.offsetWidth; e.classList.add('fade'); });
   $('credit').href = g.page;
   shown = g;
   setTimeout(() => prefetch(g), 1500);
   P.step = 'shown'; busy--;
   if (viaKey) $('again').focus({ preventScroll: true });
+}
+function autoTear() {
+  if (P.done || P.step !== 'tear') return;
+  const x0 = P.x; let heard = x0;
+  tween(560, t => { const x = lerp(x0, 330, t); tear(x); if (x - heard > 18) { heard = x; sfx.crinkle(); } }, tearOff, inOut);
 }
 function wiggle() {
   const g = $('wig');
@@ -396,8 +505,22 @@ function wiggle() {
 function grab(p) {
   if (P.step === 'tear') {
     if (p.y > 176 && p.y < 252 && p.x > 48 && p.x < 342) {
-      if (p.x > P.x + 45) { say('start from the little notch on the left'); return false; }
-      return { move(q) { if (P.done) return; const x = clamp(Math.max(P.x, q.x), 60, 330); tear(x); if (x >= 322) tearOff(); } };
+      const far = p.x > P.x + 45;
+      let heard = P.x;
+      return {
+        move(q) {
+          if (P.done || far) return;
+          const x = clamp(Math.max(P.x, q.x), 60, 330);
+          tear(x);
+          if (x - heard > 9) { heard = x; sfx.crinkle(); }
+          if (x >= 322) tearOff();
+        },
+        up(q, st, tap) {
+          if (P.done) return;
+          if (tap) autoTear();
+          else if (far) { say('start from the little notch on the left'); wiggle(); }
+        }
+      };
     }
     return p.x > 60 && p.x < 330 && p.y > 224 && p.y < 640 ? false : null;
   }
@@ -443,7 +566,7 @@ svg.addEventListener('keydown', e => {
   e.preventDefault();
   viaKey = true;
   if (busy) return;
-  if (P.step === 'tear') { const x0 = P.x; tween(500, t => tear(lerp(x0, 330, t)), tearOff); }
+  if (P.step === 'tear') autoTear();
   else if (P.step === 'card') pullOut(UP);
 });
 
@@ -479,6 +602,26 @@ $('save').addEventListener('click', async () => {
     saveLabel('save');
   } finally { saving = false; }
 });
+
+/* ---------- tilt the card to catch the light ---------- */
+{
+  const card = $('card'), tiltEl = $('tilt');
+  let held = false;
+  const tiltTo = e => {
+    const r = card.getBoundingClientRect();
+    const px = clamp((e.clientX - r.left) / r.width, 0, 1), py = clamp((e.clientY - r.top) / r.height, 0, 1);
+    tiltEl.style.transform = `rotateX(${((.5 - py) * 18).toFixed(1)}deg) rotateY(${((px - .5) * 22).toFixed(1)}deg)`;
+    card.style.setProperty('--hx', (px * 100).toFixed(1) + '%');
+    card.style.setProperty('--hy', (py * 100).toFixed(1) + '%');
+  };
+  const ok = () => P.step === 'shown' && !reduce.matches;
+  const rest = () => { held = false; card.classList.remove('tilting'); tiltEl.style.transform = ''; };
+  card.addEventListener('pointerdown', e => { if (!ok()) return; held = true; try { card.setPointerCapture(e.pointerId); } catch (_) {} card.classList.add('tilting'); tiltTo(e); });
+  card.addEventListener('pointermove', e => { if (!ok() || (!held && e.pointerType !== 'mouse')) return; card.classList.add('tilting'); tiltTo(e); });
+  card.addEventListener('pointerup', rest);
+  card.addEventListener('pointercancel', rest);
+  card.addEventListener('pointerleave', () => { if (!held) rest(); });
+}
 
 /* ---------- pull another ---------- */
 $('again').addEventListener('click', async e => {
