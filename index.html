@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meme box</title>
+<meta name="description" content="Tear open a lucky draw packet and pull out a random BTS meme photocard. Collect them all in your binder. Fan-made, not affiliated with BTS or HYBE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Gaegu:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--wall:#e9e1f4;--ink:#2a2038;--pencil:#5b4e6e;--wood:#d9bc9c;--paper:#fffdf8;--rose:#f4c6cf}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif}
+main{min-height:100svh;display:flex;flex-direction:column;overflow:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.col{width:100%;max-width:440px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;min-height:64px}
+h1{margin:0;font-size:26px;font-weight:600;line-height:1.1}
+#binderBtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px;min-width:48px;min-height:48px}
+#binderBtn span,.back{font-family:Gaegu,cursive;font-size:18px;line-height:1}
+.pencil{font-family:Gaegu,cursive;font-size:21px;line-height:1.15;color:var(--pencil);text-align:center;margin:4px 0 0;min-height:2.3em;transform:rotate(-1.2deg)}
+#stage{width:min(100%,clamp(280px,calc((100svh - 200px) * .622),420px));margin:0 auto}
+#box{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#box:active{cursor:grabbing}
+#table{flex:1;min-height:64px;background:var(--wood);margin-top:-1px;display:flex;align-items:flex-end;justify-content:center;padding:14px 18px 18px}
+#table p{margin:0;font-size:13px;color:#6a5038;text-align:center}
+
+/* the photocard, up close */
+#cardv{text-align:center;padding-bottom:20px}
+.pc{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:12px 12px 10px;box-shadow:0 8px 0 -3px rgba(42,32,56,.14)}
+#big{width:min(76vw,300px);margin:6px auto 0;perspective:1200px}
+#flip{position:relative;transform-style:preserve-3d}
+#big.in #flip{animation:flipIn 1.15s cubic-bezier(.3,.8,.3,1) both}
+@keyframes flipIn{0%{transform:translateY(70px) scale(.6) rotateY(180deg)}40%{transform:translateY(0) scale(1) rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.face{margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cardback{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-items:center;background:#cdbfe2 radial-gradient(#fffdf8 1.6px,transparent 2.2px) 0 0/16px 16px;border-width:12px;border-color:var(--paper);outline:2.5px solid var(--ink);outline-offset:-2.5px}
+.stamp{width:128px;height:128px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink);display:grid;place-content:center;gap:2px}
+.stamp b{font-size:20px;font-weight:600}
+.stamp span{font-family:Gaegu,cursive;font-size:18px;color:var(--pencil)}
+.gif{aspect-ratio:1;border-radius:8px;overflow:hidden;background:#cdbfe2}
+.gif video,.gif img,.gif svg{display:block;width:100%;height:100%;object-fit:cover}
+.gif .bob{animation:bob .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
+@keyframes bob{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
+.credit{display:inline-block;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 4px 0}
+.credit:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.btn{font:600 17px Fredoka,sans-serif;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:10px 24px;min-height:48px;box-shadow:0 3px 0 var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn svg{flex:none}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.back{background:none;border:0;color:var(--pencil);min-height:44px;padding:8px 2px}
+
+/* the binder */
+#binderv{padding-bottom:20px}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.bar h2{margin:0;font-size:22px;font-weight:600}
+.sheet{position:relative;background:var(--rose);border:2.5px solid var(--ink);border-radius:14px;padding:16px 14px 16px 38px;margin-top:6px}
+.ring{position:absolute;left:11px;width:14px;height:14px;border-radius:50%;background:var(--wall);border:2px solid var(--ink)}
+.pockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pocket{aspect-ratio:55/85;border-radius:8px;border:2px dashed rgba(42,32,56,.3);background:rgba(255,255,255,.3)}
+button.pocket{border:2px solid var(--ink);background:var(--paper);padding:4px 4px 0;display:flex;flex-direction:column;gap:4px}
+button.pocket img,button.pocket svg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;background:#cdbfe2}
+.giphy{text-align:center;font-size:13px;font-weight:600;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){#big.in #flip,.gif .bob{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="col">
+<header>
+<h1>meme box</h1>
+<button type="button" id="binderBtn" aria-label="Open my binder">
+<svg width="26" height="30" viewBox="0 0 34 38" aria-hidden="true"><rect x="5" y="2" width="26" height="34" rx="4" fill="#ef5d7a" stroke="#2a2038" stroke-width="2"/><rect x="11" y="9" width="15" height="11" rx="2" fill="#fffdf8"/><circle cx="5" cy="10" r="2.5" fill="#fffdf8" stroke="#2a2038" stroke-width="1.5"/><circle cx="5" cy="19" r="2.5" fill="#fffdf8" stroke="#2a2038" stroke-width="1.5"/><circle cx="5" cy="28" r="2.5" fill="#fffdf8" stroke="#2a2038" stroke-width="1.5"/></svg>
+<span>my binder</span>
+</button>
+</header>
+</div>
+
+<section id="scene">
+<div class="col"><p id="note" class="pencil" aria-live="polite"></p></div>
+<div id="stage">
+<svg id="box" viewBox="55 90 280 450" tabindex="0" role="img" aria-label="A lucky draw packet">
+<defs>
+<clipPath id="keepC"><rect id="keepR" x="100" y="236" width="196" height="44"/></clipPath>
+<clipPath id="tornC"><rect id="tornR" x="94" y="236" width="0" height="44"/></clipPath>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#fffdf8"/></pattern>
+<g id="strip"><rect x="100" y="250" width="190" height="26" fill="#c9c1de" stroke="#2a2038" stroke-width="2.5"/><line x1="102" y1="263" x2="288" y2="263" stroke="#2a2038" stroke-width="12" stroke-dasharray="2 6" opacity=".2"/></g>
+</defs>
+<rect x="-1200" y="505" width="2790" height="60" fill="#d9bc9c"/>
+<line x1="-1200" y1="506" x2="1590" y2="506" stroke="#b8936d" stroke-width="3"/>
+<g id="pack">
+<ellipse cx="195" cy="523" rx="115" ry="7" fill="#2a2038" opacity=".12"/>
+<ellipse id="mouth" cx="195" cy="277" rx="90" ry="9" fill="#4a3c5c" display="none"/>
+<g id="card"><rect x="110" y="8" width="170" height="262" rx="12" fill="#fffdf8" stroke="#2a2038" stroke-width="2.5"/><rect x="121" y="19" width="148" height="240" rx="7" fill="#cdbfe2"/><rect x="121" y="19" width="148" height="240" rx="7" fill="url(#dots)"/><circle cx="195" cy="122" r="46" fill="#fffdf8" stroke="#2a2038" stroke-width="2.5"/><text x="195" y="121" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" fill="#2a2038">meme box</text><text x="195" y="142" text-anchor="middle" font-family="Gaegu, cursive" font-size="16" fill="#5b4e6e">lucky draw</text></g>
+<rect x="100" y="276" width="190" height="244" fill="#d9d3ea" stroke="#2a2038" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="150,277 175,277 101,452 101,394" fill="#ffffff" opacity=".35"/>
+<polygon points="236,277 252,277 142,519 126,519" fill="#ffffff" opacity=".3"/>
+<rect x="100" y="500" width="190" height="20" fill="#c9c1de" stroke="#2a2038" stroke-width="2.5"/>
+<line x1="102" y1="510" x2="288" y2="510" stroke="#2a2038" stroke-width="14" stroke-dasharray="2 6" opacity=".22"/>
+<rect x="128" y="372" width="134" height="74" rx="10" fill="#fffdf8" stroke="#2a2038" stroke-width="2"/>
+<text x="195" y="405" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="600" fill="#2a2038">lucky draw</text>
+<text x="195" y="430" text-anchor="middle" font-family="Gaegu, cursive" font-size="17" fill="#5b4e6e">1 photocard inside</text>
+<g clip-path="url(#keepC)"><use href="#strip"/></g>
+<g id="torn"><g clip-path="url(#tornC)"><use href="#strip"/></g></g>
+<polyline id="fiber" points="100,276" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+<path id="notch" d="M99 269 L110 276 L99 283 Z" fill="#e9e1f4" stroke="#2a2038" stroke-width="2" stroke-linejoin="round"/>
+</g>
+</svg>
+</div>
+</section>
+
+<section id="cardv" hidden>
+<div class="col">
+<p id="cnote" class="pencil" aria-live="polite"></p>
+<div id="big">
+<div id="flip">
+<figure class="pc face">
+<div id="bigGif" class="gif"></div>
+<figcaption>
+<a id="credit" class="credit" href="https://giphy.com" target="_blank" rel="noopener">via GIPHY</a>
+</figcaption>
+</figure>
+<div class="pc face cardback" aria-hidden="true"><div class="stamp"><b>meme box</b><span>lucky draw</span></div></div>
+</div>
+</div>
+<div class="row">
+<button type="button" id="save" class="btn" aria-label="Save this GIF"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="#2a2038" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v9M5 7.5 9 11.5 13 7.5M3 13.5v2h12v-2"/></svg><span id="saveTxt">save</span></button>
+<button type="button" id="again" class="btn">open another</button>
+<button type="button" id="toBinder" class="btn" hidden>back to my binder</button>
+</div>
+</div>
+</section>
+
+<section id="binderv" hidden>
+<div class="col">
+<div class="bar"><button type="button" id="bBack" class="back">← back to the packet</button></div>
+<p id="bnote" class="pencil"></p>
+<div class="sheet">
+<span class="ring" style="top:22%"></span><span class="ring" style="top:50%"></span><span class="ring" style="top:78%"></span>
+<div id="pockets" class="pockets"></div>
+</div>
+<p class="giphy">GIFs via GIPHY</p>
+</div>
+</section>
+
+<div id="table"><p>fan-made · not affiliated with BTS or HYBE</p></div>
+</main>
+
+<script>
+/* ================= EDIT HERE =================
+   MEMES: the hand-picked BTS memes. One per line: the GIF's GIPHY link (or just its id), then a few words about it.
+   The words are never shown on the card; screen readers read them out for people who can't see the GIF.
+   No API key needed: each card shows the GIF straight from GIPHY, with a "via GIPHY" link back to its page. */
+const MEMES = [
+  ['https://giphy.com/gifs/post-make-sub-7wDEaTbCupuRq', 'Jin, shocked and bouncing'],
+  ['https://giphy.com/gifs/bts-hoseok-reaction-ZTFgbsUU0NRYI', 'J-Hope, very confused'],
+  ['https://giphy.com/gifs/xKIFqgKh7mGgXInkuG', 'Jungkook, being smug'],
+  ['https://giphy.com/gifs/reaction-meme-run-bts-4PlyXD6CNZbtEZkNBE', "Jungkook can't stop laughing"],
+  ['https://giphy.com/gifs/reaction-mad-stare-GaGizpAMie7lIwfhtV', 'the mad stare'],
+  ['https://giphy.com/gifs/kpop-no-bts-uUlVoSU6PX6rJ5DkIO', 'Taehyung says NO.'],
+  ['https://giphy.com/gifs/reaction-laugh-hide-qyViiIv5EQkwxJb0qx', 'hiding the laugh'],
+  ['https://giphy.com/gifs/yoongi-l6KFJ6HCWJKW4', 'Yoongi: ew'],
+  ['https://giphy.com/gifs/reaction-confused-spaced-out-qgXzCLTVroxKZOINxi', 'completely spaced out'],
+  ['https://giphy.com/gifs/jimin-vNixtKazwSmSA', 'Jimin, the stare'],
+  ['https://giphy.com/gifs/kpop-what-bts-3ofT5Gx5KOYc792sc8', 'WHAT'],
+  ['https://giphy.com/gifs/jhope-hoseok-hobi-nB5iUQlb4Jpptlfy6x', "Hobi's side eye"],
+  ['https://giphy.com/gifs/kpop-wtf-itzneelum-hFzGXPF3E7GxXJDNTF', 'Taehyung: what?'],
+  ['https://giphy.com/gifs/min-yoongi-UdfgQT5Pzs7G8', 'Yoongi, disgusted'],
+  ['https://giphy.com/gifs/jungkook-funny-hlyoongi-mad-MjfZsaJA6Xpjfu9jGQ', 'Jungkook, mad about it'],
+  ['https://giphy.com/gifs/meme-7-itzneelum-5p5DwW49hGAJg4k8rl', 'Taehyung in sunglasses'],
+  ['https://giphy.com/gifs/yoongi-reaction-cute-blondie-judging-T6YHApW9wntU1qQqvM', 'Yoongi, judging you'],
+  ['https://giphy.com/gifs/meme-gq-jk-bts-ufodOVP11jqKs2MxvM', 'Jungkook, shocked'],
+  ['https://giphy.com/gifs/bts-funny-hlyoongi-laugh-Tjx5CZBGbd5kWwNt7a', 'laughing till it hurts'],
+  ['https://giphy.com/gifs/fallontonight-bts-jimmy-fallon-tonight-show-TjLj1EqawjVzTH60jX', 'hug me, brotha'],
+  ['https://giphy.com/gifs/btsofficial-bts-butter-cd-53aWWDIqlonjurjKgd', 'cracking each other up'],
+  ['https://giphy.com/gifs/btsofficial-bts-life-goes-on-gx9zNckE9Bxj5icXT1', 'way too excited'],
+  ['https://giphy.com/gifs/kfKxpAzmKOsB7Zb5Qz', "RM's wink"],
+  ['https://giphy.com/gifs/kpop-amino-jope-siu39xw68NNPG', 'J-Hope pulling a face'],
+];
+/* ============================================= */
+
+{
+const $ = i => document.getElementById(i);
+const INK = '#2a2038';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const outC = t => 1 - (1 - t) ** 3;
+const back = t => { const c = 1.6; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
+
+let busy = 0;
+function tween(ms, fn, done, ease = outC) {
+  if (reduce.matches) { fn(1); done && done(); return; }
+  busy++;
+  let t0;
+  const f = ts => {
+    t0 ??= ts;
+    const t = Math.min(1, (ts - t0) / ms);
+    fn(ease(t));
+    if (t < 1) requestAnimationFrame(f); else { busy--; done && done(); }
+  };
+  requestAnimationFrame(f);
+}
+
+/* ---------- the binder is saved in this browser, as GIF ids ---------- */
+const STORE = 'memebox.v1';
+let got = {};
+try { got = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (_) { got = {}; }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(got)); } catch (_) {} };
+
+/* ---------- the memes ---------- */
+function toId(s) {
+  s = String(s).trim();
+  if (!s) return '';
+  const m = s.match(/\/media\/(?:v1\.[^/]+\/)?([A-Za-z0-9]+)\//);
+  if (m) return m[1];
+  return s.split(/[?#]/)[0].replace(/\/+$/, '').split('/').pop().split('-').pop();
+}
+const pool = MEMES.map(([link, caption]) => {
+  const id = toId(link);
+  return { id, caption: caption || '', page: /^https?:\/\//.test(link) ? link : 'https://giphy.com/gifs/' + id };
+}).filter(g => g.id);
+const media = (id, file) => `https://media.giphy.com/media/${id}/${file}`;
+
+let cur = null, lastId = null;
+function choose() {
+  const list = pool.length > 1 ? pool.filter(g => g.id !== lastId) : pool;
+  cur = list[Math.random() * list.length | 0];
+  lastId = cur.id;
+  new Image().src = media(cur.id, 'giphy_s.gif');
+}
+
+/* a drawn face, shown only if a GIF has gone missing from GIPHY */
+function missing() {
+  return `<svg viewBox="121 19 148 148" aria-hidden="true"><rect x="121" y="19" width="148" height="148" fill="#cdbfe2"/><g transform="translate(195 96) scale(.95) translate(-195 -112)"><path d="M155 108 C156 66 234 66 235 108 C222 88 168 88 155 108 Z" fill="${INK}"/><circle cx="195" cy="114" r="38" fill="#f6dfcd" stroke="${INK}" stroke-width="2.5"/><path d="M156 104 C162 80 228 80 234 104 C220 92 170 92 156 104 Z" fill="${INK}"/><circle cx="181" cy="114" r="8" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="209" cy="114" r="8" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="181" cy="115" r="3" fill="${INK}"/><circle cx="209" cy="115" r="3" fill="${INK}"/><ellipse cx="195" cy="137" rx="6" ry="8" fill="${INK}"/></g></svg>`;
+}
+
+/* ---------- the packet ---------- */
+const P = { x: 100, done: false, step: 'tear' };
+const UP = 225; // where the card rests once it pops out
+function say(t) { $('note').textContent = t; $('box').setAttribute('aria-label', 'A lucky draw packet. ' + t + '. Or press Enter.'); }
+function tear(x) {
+  P.x = x;
+  $('tornR').setAttribute('width', Math.max(0, x - 94));
+  $('keepR').setAttribute('x', x);
+  $('keepR').setAttribute('width', Math.max(0, 296 - x));
+  const pr = clamp((x - 100) / 190, 0, 1);
+  $('torn').setAttribute('transform', `rotate(${(-pr * 26).toFixed(2)} ${x.toFixed(1)} 276) translate(0 ${(-pr * 5).toFixed(2)})`);
+  let f = '';
+  for (let X = 100, i = 0; X <= x; X += 6, i++) f += `${X},${i % 2 ? 279 : 275} `;
+  $('fiber').setAttribute('points', f || '100,276');
+  $('notch').setAttribute('display', x > 104 ? 'none' : 'inline');
+}
+function cardAt(y) { $('card').setAttribute('transform', `translate(195 ${y.toFixed(1)}) scale(.85) rotate(4) translate(-195 -139)`); }
+function setupPack() {
+  P.done = false; P.step = 'tear';
+  tear(100);
+  $('torn').removeAttribute('display'); $('torn').setAttribute('opacity', 1);
+  $('mouth').setAttribute('display', 'none');
+  cardAt(400);
+  choose();
+  say('tear it open from the little notch');
+}
+function tearOff() {
+  P.done = true; tear(290);
+  $('keepR').setAttribute('width', 0);
+  tween(600, t => { $('torn').setAttribute('transform', `translate(${(30 * t).toFixed(1)} ${(260 * t * t).toFixed(1)}) rotate(${(-26 - 50 * t).toFixed(1)} 290 276)`); $('torn').setAttribute('opacity', 1 - t * .9); }, () => $('torn').setAttribute('display', 'none'), t => t);
+  $('mouth').setAttribute('display', 'inline');
+  tween(600, t => cardAt(lerp(400, UP, t)), () => { P.step = 'card'; say('pull the photocard out'); }, back);
+}
+function pullOut(from) { tween(320, t => cardAt(lerp(from, -200, t)), reveal, t => t * t); }
+function wiggle() {
+  const g = $('pack');
+  tween(420, t => g.setAttribute('transform', `rotate(${(Math.sin(t * Math.PI * 5) * (1 - t) * 2.5).toFixed(2)} 195 480)`), () => g.removeAttribute('transform'), t => t);
+}
+function grab(p) {
+  if (P.step === 'tear') {
+    if (p.y > 228 && p.y < 302 && p.x > 88 && p.x < 302) {
+      if (p.x > P.x + 45) { say('start from the little notch on the left'); return false; }
+      return { move(q) { if (P.done) return; const x = clamp(Math.max(P.x, q.x), 100, 290); tear(x); if (x >= 284) tearOff(); } };
+    }
+    return p.x > 100 && p.x < 290 && p.y > 276 && p.y < 520 ? false : null;
+  }
+  if (p.x < 90 || p.x > 300 || p.y < 90 || p.y > 330) return null;
+  let dy = 0;
+  return {
+    move(q, st) { dy = Math.min(0, q.y - st.y); cardAt(UP + dy); },
+    up(q, st, tap) { const d = dy; if (tap || d < -40) pullOut(UP + d); else tween(260, t => cardAt(lerp(UP + d, UP, t))); }
+  };
+}
+
+const svg = $('box');
+const VB = { x: 55, y: 90, w: 280, h: 450 };
+function pt(e) { const r = svg.getBoundingClientRect(); return { x: VB.x + (e.clientX - r.left) / r.width * VB.w, y: VB.y + (e.clientY - r.top) / r.height * VB.h }; }
+let drag = null, viaKey = false;
+svg.addEventListener('pointerdown', e => {
+  viaKey = false;
+  if (busy || drag) return;
+  const p = pt(e), h = grab(p);
+  if (h === false) { wiggle(); return; }
+  if (!h) return;
+  e.preventDefault();
+  drag = { h, st: p, moved: 0, id: e.pointerId };
+  try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+});
+svg.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const p = pt(e);
+  drag.moved = Math.max(drag.moved, Math.hypot(p.x - drag.st.x, p.y - drag.st.y));
+  drag.h.move && drag.h.move(p, drag.st);
+});
+function end(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  d.h.up && d.h.up(pt(e), d.st, d.moved < 6);
+}
+svg.addEventListener('pointerup', end);
+svg.addEventListener('pointercancel', end);
+svg.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  viaKey = true;
+  if (busy) return;
+  if (P.step === 'tear') { const x0 = P.x; tween(500, t => tear(lerp(x0, 290, t)), tearOff); }
+  else pullOut(UP);
+});
+
+/* ---------- views ---------- */
+function view(v) {
+  $('scene').hidden = v !== 'scene';
+  $('cardv').hidden = v !== 'card';
+  $('binderv').hidden = v !== 'binder';
+  $('binderBtn').hidden = v === 'binder';
+  window.scrollTo(0, 0);
+}
+function showCard(g, from) {
+  const box = $('bigGif');
+  box.textContent = '';
+  box.style.aspectRatio = '1';
+  const fit = (w, h) => { if (w && h) box.style.aspectRatio = String(clamp(w / h, .8, 1.6)); };
+  shown = g; prefetch(g);
+  const gone = () => { box.innerHTML = missing(); $('cnote').textContent = 'this one went missing from GIPHY'; };
+  const v = document.createElement('video');
+  v.muted = true; v.loop = true; v.playsInline = true;
+  v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+  v.poster = media(g.id, 'giphy_s.gif');
+  v.setAttribute('aria-label', g.caption || 'a BTS meme');
+  v.addEventListener('loadedmetadata', () => fit(v.videoWidth, v.videoHeight));
+  v.addEventListener('error', () => {
+    const im = new Image();
+    im.alt = g.caption || 'a BTS meme';
+    im.onload = () => fit(im.naturalWidth, im.naturalHeight);
+    im.onerror = gone;
+    im.src = media(g.id, reduce.matches ? 'giphy_s.gif' : 'giphy.gif');
+    box.textContent = ''; box.append(im);
+  }, { once: true });
+  v.src = media(g.id, 'giphy.mp4');
+  if (reduce.matches) v.controls = true; else { v.autoplay = true; v.play().catch(() => {}); }
+  box.append(v);
+  $('credit').href = g.page;
+  $('again').hidden = from !== 'pack';
+  $('toBinder').hidden = from !== 'binder';
+  if (from === 'binder') $('cnote').textContent = 'from your binder';
+  view('card');
+  const b = $('big');
+  b.classList.remove('in');
+  if (from === 'pack') { void b.offsetWidth; b.classList.add('in'); }
+}
+function reveal() {
+  const g = cur, dup = !!got[g.id];
+  got[g.id] = (got[g.id] || 0) + 1;
+  save();
+  $('cnote').textContent = dup ? 'a double! you already had this one' : "new card! it's in your binder now";
+  showCard(g, 'pack');
+  if (viaKey) $('again').focus({ preventScroll: true });
+}
+function renderBinder() {
+  const el = $('pockets');
+  el.textContent = '';
+  let any = false;
+  for (const g of pool) {
+    if (got[g.id]) {
+      any = true;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pocket';
+      b.setAttribute('aria-label', (g.caption || 'a meme') + ', watch it again');
+      const im = new Image();
+      im.alt = ''; im.loading = 'lazy';
+      im.onerror = () => { im.replaceWith(document.createRange().createContextualFragment(missing())); };
+      im.src = media(g.id, '200w_s.gif');
+      b.append(im);
+      b.addEventListener('click', () => showCard(g, 'binder'));
+      el.append(b);
+    } else {
+      const d = document.createElement('div');
+      d.className = 'pocket';
+      el.append(d);
+    }
+  }
+  $('bnote').textContent = any ? 'tap a card to watch it again' : 'empty for now. go tear a packet!';
+}
+function openBinder() { renderBinder(); view('binder'); }
+$('binderBtn').addEventListener('click', () => { if (!busy) openBinder(); });
+$('toBinder').addEventListener('click', openBinder);
+$('bBack').addEventListener('click', () => view('scene'));
+/* ---------- saving the GIF: the share sheet on phones (Save Image), a download elsewhere ---------- */
+let shown = null, saving = false;
+const blobs = new Map();
+function prefetch(g) {
+  if (blobs.has(g.id)) return blobs.get(g.id);
+  const job = fetch(media(g.id, 'giphy.gif')).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); });
+  job.catch(() => blobs.delete(g.id));
+  blobs.set(g.id, job);
+  return job;
+}
+function saveLabel(t) { $('saveTxt').textContent = t; }
+$('save').addEventListener('click', async () => {
+  if (!shown || saving) return;
+  const g = shown, name = `bts-meme-${g.id}.gif`;
+  saving = true; saveLabel('saving…');
+  try {
+    const blob = await prefetch(g);
+    const file = new File([blob], name, { type: 'image/gif' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); saveLabel('save'); return; }
+      catch (e) { if (e.name === 'AbortError') { saveLabel('save'); return; } }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    saveLabel('saved!'); setTimeout(() => saveLabel('save'), 1800);
+  } catch (_) {
+    window.open(media(g.id, 'giphy.gif'), '_blank', 'noopener');
+    saveLabel('save');
+  } finally { saving = false; }
+});
+$('again').addEventListener('click', e => { setupPack(); view('scene'); if (e.detail === 0) svg.focus({ preventScroll: true }); });
+
+setupPack();
+}
+</script>
+</body>
+</html>
