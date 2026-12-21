@@ -408,10 +408,23 @@ function tear(x) {
 }
 function cardAt(cy) { $('inCard').setAttribute('transform', `translate(195 ${cy.toFixed(1)}) rotate(4) scale(.58) translate(-123 -191)`); }
 function packAt(t) { $('pack').setAttribute('transform', `rotate(${(5 * t).toFixed(2)} 240 240) translate(${(110 * t).toFixed(1)} ${(-26 * t).toFixed(1)}) scale(${(1 - .36 * t).toFixed(4)})`); }
+/* the packet number is today's shared count of packets handed out, from a free counter service (Abacus).
+   Only "+1 for this date" is sent. If it is slow or down, the packet gets a random number instead. */
+const COUNTER = 'https://abacus.jasoncameron.dev/hit/poka-pull-meme-box/';
+let stampSeq = 0;
 function stamp() {
-  $('pno').textContent = 'No. ' + String(1 + (Math.random() * 99 | 0)).padStart(2, '0');
-  const d = new Date();
+  const d = new Date(), pad = n => String(n).padStart(2, '0');
   $('pdate').textContent = `${d.getDate()} · ${d.getMonth() + 1} · ${d.getFullYear()}`;
+  const no = $('pno'), mine = ++stampSeq;
+  no.textContent = 'No. ··';
+  const fallback = () => { if (mine === stampSeq) no.textContent = 'No. ' + pad(1 + (Math.random() * 99 | 0)); };
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = setTimeout(() => ctrl && ctrl.abort(), 4000);
+  fetch(COUNTER + `opened-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { const n = Number(j && j.value); if (!Number.isFinite(n) || n < 1) throw 0; if (mine === stampSeq) no.textContent = 'No. ' + pad(Math.floor(n)); })
+    .catch(fallback)
+    .finally(() => clearTimeout(timer));
 }
 const FOILS = { lilac: ['#ddd0f6', '#c9b6f2', '#d8efe6'], gold: ['#fbf0c8', '#e3c262', '#f7e6b0'], purple: ['#8d63e0', '#4a1f9e', '#7b4bd1'] };
 function paintFoil(kind) {
