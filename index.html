@@ -143,7 +143,7 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 <button type="button" id="save" class="btn secondary" aria-label="Save this GIF photocard"><svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v9M5 7.5 9 11.5 13 7.5M3 13.5v2h12v-2"/></svg><span id="saveTxt">save gif</span></button>
 <button type="button" id="again" class="btn primary">pull another</button>
 </div>
-<p id="via" class="t" hidden><a id="credit" href="https://giphy.com" target="_blank" rel="noopener">via GIPHY</a><span id="deckPos"></span></p>
+<p id="via" class="t" hidden><a id="credit" href="https://giphy.com" target="_blank" rel="noopener">via GIPHY</a></p>
 <p id="fan" class="t">fan-made · not affiliated with BTS or HYBE</p>
 </div>
 <div id="fill"></div>
@@ -443,7 +443,7 @@ function missing() {
   return `<svg viewBox="121 19 148 148" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect x="121" y="19" width="148" height="148" fill="#cdbfe2"/><g transform="translate(195 96) scale(.95) translate(-195 -112)"><path d="M155 108 C156 66 234 66 235 108 C222 88 168 88 155 108 Z" fill="${INK}"/><circle cx="195" cy="114" r="38" fill="#f6dfcd" stroke="${INK}" stroke-width="2.5"/><path d="M156 104 C162 80 228 80 234 104 C220 92 170 92 156 104 Z" fill="${INK}"/><circle cx="181" cy="114" r="8" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="209" cy="114" r="8" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="181" cy="115" r="3" fill="${INK}"/><circle cx="209" cy="115" r="3" fill="${INK}"/><ellipse cx="195" cy="137" rx="6" ry="8" fill="${INK}"/></g></svg>`;
 }
 
-let cur = null, lastId = null, deckSeen = 0;
+let cur = null, lastId = null;
 function makeVideo(g) {
   const v = document.createElement('video');
   v.className = 'gif';
@@ -468,7 +468,6 @@ function deal() {
     if (bag.length > 1 && bag[0] === lastId) bag.push(bag.shift());
   }
   const id = bag.shift();
-  deckSeen = pool.length - bag.length;
   try { localStorage.setItem(BAG, JSON.stringify(bag)); } catch (_) {}
   return byId.get(id);
 }
@@ -594,7 +593,6 @@ async function pullOut(fromCy) {
   if (P.rare) sfx.chime();
   ['pulled', 'btns', 'via'].forEach(id => { const e = $(id); e.hidden = false; e.classList.remove('fade'); void e.offsetWidth; e.classList.add('fade'); });
   $('credit').href = g.page;
-  $('deckPos').textContent = ` · ${deckSeen} / ${pool.length}`;
   shown = g;
   setTimeout(() => prefetch(g), 1500);
   P.step = 'shown'; busy--;
