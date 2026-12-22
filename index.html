@@ -44,7 +44,10 @@ main{min-height:100svh;display:flex;flex-direction:column;overflow:clip}
 #via a{color:var(--soft);text-decoration:none;padding:6px 4px}
 #via a:hover{text-decoration:underline}
 #fan{left:0;right:0;top:95.4%;text-align:center;font-size:15px;font-size:3.9cqw;color:var(--soft)}
-button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hint);outline-offset:3px;border-radius:10px}
+#box:focus-visible{outline:none}
+#packFocus{opacity:0;transition:opacity .15s}
+#box:focus-visible #packFocus{opacity:.9}
 .fade{animation:fade .35s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 /* the photocard */
@@ -124,6 +127,7 @@ button:focus-visible,a:focus-visible,#box:focus-visible{outline:3px solid var(--
 <g id="torn"><g clip-path="url(#tornC)"><use class="stripuse" href="#stripArt"/></g></g>
 <polyline id="fiber" points="60,224" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
 <path id="notch" d="M59 216 L73 224 L59 232 Z" fill="#ece5f7" stroke="#3b2a63" stroke-width="1.6" stroke-linejoin="round"/>
+<rect id="packFocus" x="53" y="183" width="284" height="464" rx="10" fill="none" stroke="#8a7aa8" stroke-width="2.5" stroke-dasharray="6 5" pointer-events="none"/>
 </g>
 </g>
 <g id="arrow" stroke="#5b4a86" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M146 156 C112 160 78 176 62 206" stroke-dasharray="1 5"/><path d="M55 196 L61 210 L73 202"/></g>
