@@ -522,6 +522,23 @@ function stamp() {
     .catch(fallback)
     .finally(() => clearTimeout(timer));
 }
+/* lightweight anonymous counters (UTC daily + all-time) using the same Abacus namespace */
+const utcDay = () => new Date().toISOString().slice(0, 10);
+function bump(key) { fetch(COUNTER + key, { cache: 'no-store' }).catch(() => {}); }
+function track(name) { const day = utcDay(); bump(`${name}-total`); bump(`${name}-${day}`); }
+function trackVisitor() {
+  const day = utcDay();
+  try {
+    if (!localStorage.getItem('pokapull.seen')) {
+      localStorage.setItem('pokapull.seen', '1');
+      bump('visitors-total');
+    }
+    if (localStorage.getItem('pokapull.seenDay') !== day) {
+      localStorage.setItem('pokapull.seenDay', day);
+      bump(`visitors-${day}`);
+    }
+  } catch (_) {}
+}
 const FOILS = { lilac: ['#ddd0f6', '#c9b6f2', '#d8efe6'], gold: ['#fbf0c8', '#e3c262', '#f7e6b0'], purple: ['#8d63e0', '#4a1f9e', '#7b4bd1'] };
 function paintFoil(kind) {
   FOILS[kind].forEach((c, i) => $('fs' + i).setAttribute('stop-color', c));
@@ -559,6 +576,7 @@ function tearOff() {
 async function pullOut(fromCy) {
   if (P.step !== 'card') return;
   P.step = 'out'; busy++;
+  track('pulled');
   const g = cur, front = $('front');
   front.textContent = '';
   const bg = new Image(); bg.className = 'bg'; bg.alt = ''; bg.src = media(g.id, 'giphy_s.gif');
@@ -698,13 +716,14 @@ $('save').addEventListener('click', async () => {
     const blob = await prefetch(g);
     const file = new File([blob], name, { type: 'image/gif' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); saveLabel('save gif'); return; }
+      try { await navigator.share({ files: [file] }); track('saved'); saveLabel('save gif'); return; }
       catch (e) { if (e.name === 'AbortError') { saveLabel('save gif'); return; } }
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    track('saved');
     saveLabel('saved!'); setTimeout(() => saveLabel('save gif'), 1800);
   } catch (_) {
     window.open(media(g.id, 'giphy.gif'), '_blank', 'noopener');
@@ -748,6 +767,7 @@ $('again').addEventListener('click', async e => {
   if (e.detail === 0) svg.focus({ preventScroll: true });
 });
 
+trackVisitor();
 setupPack();
 }
 </script>
