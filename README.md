@@ -2,7 +2,7 @@
 
 Tear open a glittery lucky-draw packet and pull out a random **BTS GIF photocard** — funny reactions, cute moments, and iconic official MV scenes, with a holographic tilt and rare gold/purple foil packets.
 
-Live site: https://drishtipeshwani.github.io/poka-pull/
+Live site: https://poka-pull.vercel.app/
 
 > Fan-made · not affiliated with BTS or HYBE.
 
